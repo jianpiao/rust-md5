@@ -310,6 +310,7 @@ if (!nativeBinding) {
   throw new Error(`Failed to load native binding`)
 }
 
-const { md5 } = nativeBinding
+const { md5, md5Async } = nativeBinding
 
 module.exports.md5 = md5
+module.exports.md5Async = md5Async

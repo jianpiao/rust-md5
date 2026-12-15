@@ -6,7 +6,8 @@
 本项目使用 Rust 实现 MD5 哈希计算功能，并通过 NAPI-RS 封装为 Node.js 模块，支持在不同的操作系统和架构上运行，包括 Windows、macOS 和 Linux。
 
 ## 功能特性
-- 提供 `md5` 函数用于计算指定文件的 MD5 哈希值。
+- 提供 `md5` 函数同步计算指定文件的 MD5 哈希值。
+- 提供 `md5Async` 函数异步计算指定文件的 MD5 哈希值，计算任务会在 Node.js 线程池中执行。
 
 ## 支持的平台和架构
 - **Windows**: `win32-x64-msvc`, `win32-ia32-msvc`, `win32-arm64-msvc`
@@ -22,6 +23,11 @@ npm install @small-zip/md5
 ```javascript
 const md5 = require('@small-zip/md5');
 const filePath = 'path/to/your/file';
+
 const hash = md5.md5(filePath);
 console.log(`MD5 hash of ${filePath}: ${hash}`);
+
+md5.md5Async(filePath).then((asyncHash) => {
+  console.log(`Async MD5 hash of ${filePath}: ${asyncHash}`);
+});
 ```
